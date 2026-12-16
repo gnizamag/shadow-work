@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Shadow Work">
+  <meta name="theme-color" content="#FAF7F2" id="meta-theme-color">
+  <meta name="description" content="Espacio personal, tranquilo y privado para responder las 38 preguntas de Shadow Work a tu propio ritmo.">
+  <title>Shadow Work — Espacio de Reflexión</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="top-bar" id="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-left">
+          <button type="button" class="icon-btn hidden" id="btn-back" aria-label="Volver">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span class="btn-label-inline">Volver</span>
+          </button>
+          <button type="button" class="brand-chip" id="btn-home-brand" aria-label="Ir al inicio">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-text" id="top-bar-title">Shadow Work</span>
+          </button>
+        </div>
+
+        <div class="top-bar-actions">
+          <button type="button" class="icon-btn hidden" id="btn-lock-now" title="Bloquear con PIN" aria-label="Bloquear ahora">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </button>
+          <button type="button" class="pill-btn" id="btn-open-export" aria-label="Exportar o compartir respuestas">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/>
+              <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>Enviar / PDF</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-open-settings" title="Ajustes y privacidad" aria-label="Ajustes y privacidad">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content" id="main-content">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active" aria-labelledby="home-greeting">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <p class="eyebrow">Pauta de introspección</p>
+              <h1 id="home-greeting" class="serif-title">Tu espacio de reflexión</h1>
+              <p id="home-progress-subtitle" class="muted-subtitle">0 de 38 reflexiones escritas · A tu propio ritmo</p>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="home-progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="hero-actions hidden" id="continue-wrap">
+            <button type="button" class="primary-btn" id="btn-continue">
+              <span id="btn-continue-label">Continuar donde lo dejaste</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible specialist intro note -->
+        <details class="intro-disclosure" id="intro-disclosure">
+          <summary class="intro-summary">
+            <div class="intro-summary-left">
+              <span class="intro-badge">Nota de tu psicóloga</span>
+              <span class="intro-specialist">Lic. Andrea Fernández Mendoza</span>
+            </div>
+            <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="intro-body">
+            <p id="intro-text"></p>
+            <p class="intro-org">Equipo Cognittiva Psicología Integral</p>
+          </div>
+        </details>
+
+        <!-- Sections Grid -->
+        <div class="sections-header-row">
+          <h2 class="section-list-heading">Bloques de preguntas</h2>
+          <span class="pill-soft hidden" id="flagged-summary-pill"></span>
+        </div>
+
+        <div id="sections-grid" class="sections-grid"></div>
+
+        <footer class="privacy-footer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Tus respuestas se guardan solo en este dispositivo. Nadie más puede leerlas hasta que tú decidas compartirlas.</span>
+        </footer>
+      </section>
+
+      <!-- SECTION OVERVIEW VIEW -->
+      <section id="view-section" class="view hidden" aria-labelledby="section-view-title">
+        <div class="section-hero">
+          <span class="eyebrow" id="section-view-eyebrow">Bloque 1</span>
+          <h1 id="section-view-title" class="serif-title"></h1>
+          <p id="section-view-subtitle" class="muted-subtitle"></p>
+          <div class="section-meta-row">
+            <span id="section-view-count" class="count-badge">0 / 7 respondidas</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="section-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="questions-list" class="questions-list"></div>
+      </section>
+
+      <!-- FOCUSED QUESTION WRITING VIEW -->
+      <section id="view-question" class="view hidden" aria-labelledby="question-prompt">
+        <div class="question-card">
+          <div class="question-meta-top">
+            <span class="breadcrumb-pill" id="question-breadcrumb">Bloque 1 · Pregunta 1 de 7</span>
+            <button type="button" class="flag-toggle" id="btn-toggle-flag" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Comentar en sesión</span>
+            </button>
+          </div>
+
+          <h1 id="question-prompt" class="question-prompt serif-title"></h1>
+          <p id="question-hint" class="question-hint hidden"></p>
+
+          <div class="editor-wrap">
+            <label for="answer-textarea" class="sr-only">Tu respuesta</label>
+            <textarea
+              id="answer-textarea"
+              class="answer-textarea"
+              rows="6"
+              placeholder="Escribe con libertad y sin juzgarte…"
+            ></textarea>
+          </div>
+
+          <div class="editor-status-row">
+            <span class="save-indicator" id="save-indicator">
+              <span class="save-dot" aria-hidden="true"></span>
+              <span id="save-status-text">Guardado en este dispositivo</span>
+            </span>
+            <span class="last-edited" id="last-edited-text"></span>
+          </div>
+
+          <p class="voice-tip">
+            Tip: Puedes usar el micrófono del teclado de tu iPhone para dictar con tu voz.
+          </p>
+        </div>
+
+        <!-- Sticky Bottom Nav for Question View -->
+        <div class="question-nav-bar">
+          <button type="button" class="secondary-btn" id="btn-prev-question">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"/>
+              <path d="m12 19-7-7 7-7"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+          <button type="button" class="primary-btn" id="btn-next-question">
+            <span id="btn-next-label">Siguiente</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- WELCOME / ONBOARDING MODAL -->
+  <div id="modal-onboarding" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div class="modal-card">
+      <div class="modal-icon-circle" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </div>
+      <h2 id="onboarding-title" class="serif-title modal-title">Bienvenida a tu espacio de Shadow Work</h2>
+      <p class="modal-desc">
+        Este es un lugar tranquilo para responder las preguntas de tu psicóloga a tu propio ritmo, sin presiones.
+        Todo lo que escribas se guarda <strong>únicamente en tu dispositivo</strong>.
+      </p>
+
+      <div class="field-group">
+        <label for="onboarding-name-input" class="field-label">¿Cómo te gustaría que aparezca tu nombre? (opcional)</label>
+        <input
+          type="text"
+          id="onboarding-name-input"
+          class="text-input"
+          maxlength="40"
+          placeholder="Ej. Scarlett"
+          autocomplete="given-name"
+        >
+      </div>
+
+      <div class="modal-actions-stack">
+        <button type="button" class="primary-btn full-width" id="btn-onboarding-start">Comenzar</button>
+        <button type="button" class="ghost-btn full-width" id="btn-onboarding-skip">Continuar sin nombre</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT & SHARE MODAL -->
+  <div id="modal-export" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h2 id="export-title" class="serif-title modal-title">Compartir o guardar en PDF</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-export" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-desc">
+        Genera un documento limpio con tus preguntas y respuestas para enviárselo a la Lic. Andrea Fernández Mendoza o guardarlo para ti.
+      </p>
+
+      <div class="field-group">
+        <span class="field-label">¿Qué deseas incluir?</span>
+        <div class="radio-stack" id="export-scope-group">
+          <label class="radio-card">
+            <input type="radio" name="export-scope" value="answered" checked>
+            <div>
+              <strong>Solo preguntas respondidas</strong>
+              <span id="export-count-answered" class="radio-sub">0 preguntas</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="export-scope" value="all">
+            <div>
+              <strong>Todas las preguntas</strong>
+              <span class="radio-sub">Las 38 preguntas completas</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="export-scope" value="flagged">
+            <div>
+              <strong>Solo marcadas para sesión</strong>
+              <span id="export-count-flagged" class="radio-sub">0 preguntas</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions-stack">
+        <button type="button" class="primary-btn full-width" id="btn-export-pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          <span>Compartir / Descargar PDF</span>
+        </button>
+        <div class="two-col-btns">
+          <button type="button" class="secondary-btn" id="btn-export-print">Vista para imprimir</button>
+          <button type="button" class="secondary-btn" id="btn-export-copy">Copiar texto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & PRIVACY MODAL -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card modal-card-tall">
+      <div class="modal-header-row">
+        <h2 id="settings-title" class="serif-title modal-title">Ajustes y privacidad</h2>
+        <button type="button" class="icon-btn" data-close-modal="modal-settings" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-sections">
+        <!-- Name -->
+        <div class="settings-block">
+          <label for="settings-name-input" class="field-label">Tu nombre (aparece en el saludo y en el PDF)</label>
+          <input type="text" id="settings-name-input" class="text-input" maxlength="40" placeholder="Ej. Scarlett">
+        </div>
+
+        <!-- Theme -->
+        <div class="settings-block">
+          <span class="field-label">Apariencia</span>
+          <div class="segmented-control" id="theme-segmented" role="group" aria-label="Apariencia">
+            <button type="button" class="seg-btn" data-theme-value="light">Claro</button>
+            <button type="button" class="seg-btn" data-theme-value="dark">Oscuro</button>
+            <button type="button" class="seg-btn" data-theme-value="auto">Automático</button>
+          </div>
+        </div>
+
+        <!-- PIN Lock -->
+        <div class="settings-block">
+          <div class="setting-row-between">
+            <div>
+              <span class="field-label mb-0">Bloqueo con PIN (4 dígitos)</span>
+              <p class="setting-help">Protege tus reflexiones si alguien más toma tu teléfono.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-pin-enabled">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="pin-config-panel" class="pin-config-panel hidden">
+            <div class="two-col-inputs">
+              <div>
+                <label for="pin-input-1" class="field-sublabel">PIN (4 números)</label>
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pin-input-1" class="text-input" placeholder="••••">
+              </div>
+              <div>
+                <label for="pin-input-2" class="field-sublabel">Confirmar PIN</label>
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pin-input-2" class="text-input" placeholder="••••">
+              </div>
+            </div>
+            <div class="pin-actions-row">
+              <button type="button" class="secondary-btn small-btn" id="btn-save-pin">Guardar PIN</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="toggle-pin-autolock">
+                <span>Bloquear al volver a abrir la app</span>
+              </label>
+            </div>
+            <p class="setting-warning">
+              Nota importante: Este PIN solo protege el acceso local. Si lo olvidas, tendrás que restablecer la app; por eso te recomendamos guardar un respaldo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Backup -->
+        <div class="settings-block">
+          <span class="field-label">Respaldo de seguridad</span>
+          <p class="setting-help">Guarda una copia de tus respuestas por si cambias de celular o borras el historial de Safari.</p>
+          <div class="two-col-btns mt-sm">
+            <button type="button" class="secondary-btn" id="btn-backup-export">Descargar respaldo (.json)</button>
+            <button type="button" class="secondary-btn" id="btn-backup-import">Restaurar respaldo</button>
+          </div>
+          <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden">
+        </div>
+
+        <!-- iPhone Install Guide -->
+        <div class="settings-block">
+          <span class="field-label">Agregar a la pantalla de inicio en iPhone</span>
+          <ol class="install-steps">
+            <li>Abre este enlace en <strong>Safari</strong> desde tu iPhone.</li>
+            <li>Toca el botón <strong>Compartir</strong> (el cuadro con la flecha hacia arriba).</li>
+            <li>Elige <strong>“Agregar a pantalla de inicio”</strong> y toca <strong>Agregar</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-block danger-zone">
+          <span class="field-label">Zona de cuidado</span>
+          <p class="setting-help">Si deseas empezar completamente desde cero en este dispositivo:</p>
+          <button type="button" class="danger-outline-btn mt-sm" id="btn-reset-all">Borrar todas las respuestas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG (for restore / reset) -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-card-compact">
+      <h2 id="confirm-title" class="serif-title modal-title"></h2>
+      <p id="confirm-desc" class="modal-desc"></p>
+      <div id="confirm-extra-wrap" class="field-group hidden">
+        <label for="confirm-extra-input" class="field-label" id="confirm-extra-label"></label>
+        <input type="text" id="confirm-extra-input" class="text-input">
+      </div>
+      <div class="two-col-btns">
+        <button type="button" class="secondary-btn" id="btn-confirm-cancel">Cancelar</button>
+        <button type="button" class="primary-btn" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN LOCK OVERLAY -->
+  <div id="pin-lock-overlay" class="pin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-lock-title">
+    <div class="pin-overlay-card">
+      <div class="modal-icon-circle" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2 id="pin-lock-title" class="serif-title modal-title">Tu espacio está protegido</h2>
+      <p class="modal-desc" id="pin-lock-subtitle">Ingresa tu PIN de 4 dígitos para continuar</p>
+
+      <div class="pin-dots" id="pin-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <p id="pin-error-msg" class="pin-error-msg hidden">PIN incorrecto. Inténtalo de nuevo.</p>
+
+      <div class="pin-keypad" id="pin-keypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-action" id="btn-pin-forgot">Olvidé</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-action" id="btn-pin-backspace" aria-label="Borrar último dígito">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- PRINT-ONLY DOCUMENT -->
+  <div id="print-document" class="print-only" aria-hidden="true"></div>
+
+  <script src="./data.js"></script>
+  <script src="./pdf-export.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
